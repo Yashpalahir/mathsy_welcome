@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS admissions (
   address TEXT NOT NULL,
   preferred_batch TEXT NOT NULL,
   subjects_interested TEXT NOT NULL,
+  school_timing TEXT NOT NULL,
   previous_school TEXT,
   remarks TEXT,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())

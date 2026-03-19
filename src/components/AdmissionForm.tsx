@@ -17,6 +17,7 @@ const admissionSchema = z.object({
   address: z.string().min(10, 'Please provide a complete address'),
   preferred_batch: z.string().min(1, 'Please select a batch time'),
   subjects_interested: z.string().min(1, 'Please select subjects'),
+  school_timing: z.string().min(1, 'Please provide school timing'),
   previous_school: z.string().optional(),
   remarks: z.string().optional(),
 });
@@ -195,18 +196,31 @@ export default function AdmissionForm() {
               <option value="">Select Subjects</option>
               <option value="Maths">Mathematics</option>
               <option value="Science">Science</option>
-              <option value="Both">Both (Maths & Science)</option>
+              <option value="Social Science">Social Science</option>
+              <option value="English">English</option>
+              <option value="Both">Maths & Science</option>
+              <option value="All">All Subjects</option>
             </select>
             {errors.subjects_interested && <p className="text-xs text-red-500">{errors.subjects_interested.message}</p>}
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-semibold text-slate-600">Previous School Name (Optional)</label>
+          <label className="text-sm font-semibold text-slate-600">School Timing</label>
+          <input
+            {...register('school_timing')}
+            className={`w-full px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-500 transition-all outline-none bg-slate-50/50 text-slate-900 placeholder:text-slate-400 ${errors.school_timing ? 'border-red-500' : 'border-slate-200'}`}
+            placeholder="e.g. 8:00 AM - 2:00 PM"
+          />
+          {errors.school_timing && <p className="text-xs text-red-500">{errors.school_timing.message}</p>}
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-sm font-semibold text-slate-600">School Name (Optional)</label>
           <input
             {...register('previous_school')}
             className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 transition-all outline-none bg-slate-50/50 text-slate-900 placeholder:text-slate-400"
-            placeholder="School where student recently studied"
+            placeholder="Current or last school name"
           />
         </div>
 
